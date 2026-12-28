@@ -26,3 +26,29 @@ test('Browser Context playwright test', async ({browser}) =>
    
 });
 
+test.only('UI Controls', async ({browser})=>
+{
+   const context = await browser.newContext();
+   const page = await context.newPage();
+   const dropdown = page.locator('select.form-control');
+   const documentLink = page.locator("[href*='documents-request']");
+
+
+   await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+   await dropdown.selectOption('consult');
+   await page.locator('.radiotextsty').last().click();
+   await page.locator('#okayBtn').click();
+   console.log(await page.locator('.radiotextsty').last().isChecked());
+   await expect(page.locator('.radiotextsty').last()).toBeChecked();
+   await page.locator("#terms").click();
+   await expect(page.locator("#terms")).toBeChecked();
+   await page.locator("#terms").uncheck();
+   expect(await page.locator("#terms").isChecked()).toBeFalsy();
+
+   await expect(documentLink).toHaveAttribute("class","blinkingText");
+
+   await page.pause();
+
+
+});
+
